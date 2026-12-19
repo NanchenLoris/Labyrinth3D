@@ -1,21 +1,17 @@
 class Maps (
-            val width: Int,
-            val height: Int
-          ) {
+             val width: Int,
+             val height: Int
+           ) {
 
-  var map: Array[Array[Char]] = Array.ofDim(width, height)
+  val map: Array[Array[Char]] = Array.ofDim(height, width)
 
   def createMap(): Unit = {
-    for (i <- 0 until width) {
-      map(0)(i) = '#'
-      map(height -1)(i) = '#'
-    }
-    for (i <- 1 until (height-1)) {
-      for (j <- 1 until (width-1)) {
-        map(i)(j) = '@'
 
-        map(i)(0) = '#'
-        map(i)(width -1) = '#'
+    for (y <- 0 until height) {
+      for (x <- 0 until width) {
+
+        if (x == 0 || y == 0 || x == width - 1 || y == height - 1) map(y)(x) = '#'
+        else map(y)(x) = '@'
       }
     }
   }
