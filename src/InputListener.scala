@@ -1,38 +1,40 @@
 import hevs.graphics.FunGraphics
 import java.awt.event.{KeyAdapter, KeyEvent, MouseAdapter, MouseEvent}
 
-object InputListener extends App{
+object InputListener {
+
+  var lastKey: Char = ' '
+  val mouseCoord: Array[Int] = Array(-1, -1)
 
   def listenKey(fg: FunGraphics):Unit = {
     fg.setKeyManager(new KeyAdapter() {
       override def keyPressed(e: KeyEvent): Unit = {
         e.getKeyChar match {
-          case 'w' => println("The key 'W' was pressed")
-          case 's' => println("The key 'S' was pressed")
-          case 'a' => println("The key 'A' was pressed")
-          case 'd' => println("The key 'D' was pressed")
+          case 'w' => lastKey = 'w'
+          case 's' => lastKey = 's'
+          case 'a' => lastKey = 'a'
+          case 'd' => lastKey = 'd'
           case _ => println("Invalid key pressed")
         }
       }
     })
   }
 
-  def listenMouse(fg: FunGraphics): Array[Int] = {
-    var mouseCoordinate: Array[Int] = new Array(2)
+  def listenMouse(fg: FunGraphics): Unit = {
+
     fg.addMouseListener(new MouseAdapter() {
       override def mouseClicked(e: MouseEvent): Unit = {
-        val event = e
 
-        // Get the mouse position from the event
-        val posx = event.getX
-        val posy = event.getY
-
-        mouseCoordinate(0) = posx
-        mouseCoordinate(1) = posy
-
+        mouseCoord(0) = e.getX
+        mouseCoord(1) = e.getY
       }
     })
-    return mouseCoordinate
+  }
+
+
+  def resetMouse(): Unit = {
+    mouseCoord(0) = -1
+    mouseCoord(1) = -1
   }
 
 

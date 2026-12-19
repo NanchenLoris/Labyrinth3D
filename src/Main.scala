@@ -12,12 +12,25 @@ object Main extends App {
     val fg: FunGraphics = new FunGraphics(SCREEN_WIDTH, SCREEN_HEIGTH)
 
     InputListener.listenKey(fg)
+    InputListener.listenMouse(fg)
 
+    startMenu(fg)
+
+    val maps:Maps = new Maps(21,  15)
+    maps.createMap()
+    val position: Position = new Position(maps.width, maps.height, maps.map)
+    val minimap: Minimap = new Minimap(20)
 
     //playing loop
     while (true) {
-      startMenu(fg)
-      //refresh the screen at 60 FPS
+      position.handleInput(InputListener.lastKey)
+      InputListener.lastKey = ' '
+
+      fg.frontBuffer.synchronized( {
+        fg.clear()
+        minimap.draw(fg, maps, position)
+      })
+
       fg.syncGameLogic(60)
     }
   }
@@ -28,16 +41,21 @@ object Main extends App {
   def startMenu(fg: FunGraphics): Unit = {
     val BUTTON_WIDTH: Int = SCREEN_WIDTH/10
     val BUTTON_HEIGHT: Int = SCREEN_HEIGTH/10
-    var mousePosition: Array[Int] = InputListener.listenMouse(fg)
+
+    InputListener.resetMouse()
+
     var startButton: Boolean = false
     var quitButton: Boolean = false
 
     fg.drawRect((SCREEN_WIDTH/2)-(BUTTON_WIDTH/2), (SCREEN_HEIGTH/2) - (BUTTON_HEIGHT/2), BUTTON_WIDTH, BUTTON_HEIGHT)
     fg.drawRect((SCREEN_WIDTH/2)-(BUTTON_WIDTH/2),(SCREEN_HEIGTH/2) - (BUTTON_HEIGHT*2),BUTTON_WIDTH, BUTTON_HEIGHT)
 
+    fg.drawString((SCREEN_WIDTH/2)-(BUTTON_WIDTH/2) + 20, (SCREEN_HEIGTH/2) - (BUTTON_HEIGHT*2) + BUTTON_HEIGHT/2, "Start")
+    fg.drawString((SCREEN_WIDTH/2)-(BUTTON_WIDTH/2) + 20, (SCREEN_HEIGTH/2) - (BUTTON_HEIGHT/2) + BUTTON_HEIGHT/2, "Quit")
+
     while(!startButton && !quitButton){
-      var posx: Int = mousePosition(0)
-      var posy: Int = mousePosition(1)
+      var posx: Int = InputListener.mouseCoord(0)
+      var posy: Int = InputListener.mouseCoord(1)
 
       if((posx >= (SCREEN_WIDTH/2)-(BUTTON_WIDTH/2)) && posx <= (SCREEN_WIDTH/2)-(BUTTON_WIDTH/2)+BUTTON_WIDTH){
         if ((posy >= (SCREEN_HEIGTH/2) - (BUTTON_HEIGHT*2)) && posy <= ((SCREEN_HEIGTH/2) - (BUTTON_HEIGHT*2) + BUTTON_HEIGHT) ){
