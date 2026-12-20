@@ -4,13 +4,13 @@ class Position(
             var map: Array[Array[Char]]
           ) {
 
-  var discovered: Array[Array[Boolean]] = Array.ofDim(width, height)
+  var discovered: Array[Array[Boolean]] = Array.ofDim(height, width)
 
   var positionX: Int = 1
   var positionY: Int = 1
   var direction: Int = 0
 
-  discovered(positionX)(positionY) = true
+  discover()
 
 
   def move(forward: Boolean): Unit = {
@@ -27,9 +27,8 @@ class Position(
     if (checkMove(newX, newY)) {
       positionX = newX
       positionY = newY
-      discovered(positionX)(positionY) = true
+      discover()
     }
-
   }
 
   def rotate(right: Boolean): Unit = {
@@ -55,8 +54,19 @@ class Position(
 
   def checkMove(dX: Int, dY: Int): Boolean = {
 
-    if (dX < 0 || dX >= width || dY < 0 || dX >= height) return false
-    return map(dX)(dY) != '#'
+    if (dX < 0 || dX >= width || dY < 0 || dY >= height) return false
+    return map(dY)(dX) != '#'
+  }
+
+  def discover(): Unit =  {
+    for (dY <- -1 to 1) {
+      for (dX <- -1 to 1) {
+        val x: Int = positionX + dX
+        val y: Int = positionY + dY
+
+        if(x >= 0 && x < width && y >= 0 && y < height) discovered(y)(x) = true
+      }
+    }
   }
 
 
