@@ -10,6 +10,15 @@ class Position(
   var positionY: Int = 1
   var direction: Int = 0
 
+  for (y <- 0 until height) {
+    for (x <- 0 until width) {
+      if (map(y)(x) == 'S') {
+        positionX = x
+        positionY = y
+      }
+    }
+  }
+
   discover()
 
 
@@ -67,6 +76,10 @@ class Position(
         if(x >= 0 && x < width && y >= 0 && y < height) discovered(y)(x) = true
       }
     }
+  }
+
+  def isFinished(): Boolean = {
+    return map(positionY)(positionX) == 'E'
   }
 
 

@@ -14,5 +14,8 @@ class Maps (
         else map(y)(x) = '@'
       }
     }
+
+    map(1)(1) = 'S'
+    map(height -2)(width -2) = 'E'
   }
 }

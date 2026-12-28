@@ -12,6 +12,8 @@ class Minimap (
       for (x <- 0 until maps.width) {
         if (!position.discovered(y)(x)) g.setColor(Color.GRAY)
         else if (maps.map(y)(x) == '#') g.setColor(Color.BLACK)
+        else if (maps.map(y)(x) == 'S') g.setColor(Color.BLUE)
+        else if (maps.map(y)(x) == 'E') g.setColor(Color.GREEN)
         else g.setColor(Color.WHITE)
         g.drawFillRect(x * cellSize, y * cellSize, cellSize, cellSize)
       }
